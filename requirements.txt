@@ -2,7 +2,7 @@
 # production image stays small and its attack surface stays narrow.
 fastapi>=0.115
 uvicorn[standard]>=0.30
-sqlalchemy>=2.0
+sqlalchemy>=2.1.10
 argon2-cffi>=23.1
 psycopg[binary]>=3.2
 # Official Prometheus client: /metrics exposition (counters/histograms).
