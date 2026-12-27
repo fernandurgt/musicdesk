@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MusicDesk</title>
+<meta name="description" content="Students, lessons and charges.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="monogram" aria-hidden="true">M</span>
+    <span class="brand-name">MusicDesk</span>
+  </div>
+  <div class="masthead-side">
+    <span id="demo-tag" class="demo-tag" hidden>Demo data</span>
+    <button id="logout" class="text-button" hidden>Sign out</button>
+  </div>
+</header>
+
+<p id="msg" role="alert" aria-live="polite"></p>
+
+<section id="auth-card" class="auth" aria-labelledby="auth-title">
+  <h1 id="auth-title">Sign in</h1>
+  <form id="auth">
+    <label class="field"><span>Email</span>
+      <input name="email" type="email" autocomplete="email" required></label>
+    <label class="field"><span>Password <small>12+ characters</small></span>
+      <input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
+    <div class="auth-actions">
+      <button value="login" class="primary">Sign in</button>
+      <button value="register" class="text-button">Create account</button>
+    </div>
+  </form>
+  <p class="demo-note">Simulated demo data.</p>
+</section>
+
+<main id="app" hidden>
+  <section class="ledger" aria-label="This month">
+    <div class="ledger-head">
+      <span id="ledger-month" class="ledger-month"></span>
+    </div>
+    <dl class="ledger-row">
+      <div class="ledger-cell">
+        <dt>Expected</dt>
+        <dd id="stat-expected">—</dd>
+      </div>
+      <div class="ledger-cell">
+        <dt>Received</dt>
+        <dd id="stat-received">—</dd>
+      </div>
+      <div class="ledger-cell">
+        <dt>Pending</dt>
+        <dd id="stat-pending">—</dd>
+      </div>
+      <div class="ledger-cell">
+        <dt>Students</dt>
+        <dd id="stat-students">—</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="desk">
+    <section class="sheet sheet-roster" aria-labelledby="students-title">
+      <header class="sheet-head">
+        <h2 id="students-title">Students</h2>
+      </header>
+      <form id="student" class="ficha ficha-student">
+        <label class="field field-wide"><span>Name</span>
+          <input name="name" required maxlength="100"></label>
+        <label class="field"><span>Instrument</span>
+          <input name="instrument" required maxlength="50"></label>
+        <label class="field"><span>Phone <small>optional</small></span>
+          <input name="phone" placeholder="+34 …" maxlength="30"></label>
+        <button class="primary">Add</button>
+      </form>
+      <ul id="students" class="rows rows-roster" tabindex="0" aria-label="Students list"></ul>
+    </section>
+
+    <section class="sheet sheet-agenda" aria-labelledby="timetable-title">
+      <header class="sheet-head">
+        <h2 id="timetable-title">Timetable</h2>
+      </header>
+      <form id="lesson" class="ficha ficha-lesson">
+        <label class="field"><span>Student</span>
+          <select name="student_id" required></select></label>
+        <label class="field"><span>Starts</span>
+          <input name="starts_at" type="datetime-local" required></label>
+        <label class="field field-weeks"><span>Weeks</span>
+          <input name="weeks" type="number" min="1" max="52" value="4"></label>
+        <button class="primary">Book</button>
+      </form>
+      <ul id="lessons" class="rows rows-agenda" tabindex="0" aria-label="Timetable list"></ul>
+    </section>
+
+    <section class="sheet sheet-credits" aria-labelledby="credits-title">
+      <header class="sheet-head">
+        <h2 id="credits-title">Makeup credits</h2>
+      </header>
+      <ul id="credits" class="rows rows-credits" tabindex="0" aria-label="Makeup credits list"></ul>
+    </section>
+
+    <section class="sheet sheet-charges" aria-labelledby="charges-title">
+      <header class="sheet-head">
+        <h2 id="charges-title">Charges</h2>
+      </header>
+      <form id="charge" class="ficha ficha-charge">
+        <label class="field"><span>Student</span>
+          <select name="student_id" required></select></label>
+        <label class="field"><span>Month</span>
+          <input name="period" type="month" required></label>
+        <label class="field"><span>Amount €</span>
+          <input name="amount" type="number" step="0.01" min="0.01" placeholder="90.00" required></label>
+        <label class="field"><span>Due</span>
+          <input name="due_date" type="date" required></label>
+        <button class="primary">Add</button>
+      </form>
+      <ul id="charges" class="rows rows-charges" tabindex="0" aria-label="Charges list"></ul>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

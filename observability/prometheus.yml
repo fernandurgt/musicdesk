@@ -1,0 +1,16 @@
+# Sample Prometheus scrape config for MusicDesk.
+# NOT verified against a live Prometheus in this repo's environment —
+# import/adjust and test in your own stack. Scrape over localhost or a
+# private network only: /metrics must never be on the public ingress.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: musicdesk
+    metrics_path: /metrics
+    static_configs:
+      # One target per app instance (metrics are per-process).
+      - targets: ["127.0.0.1:8000"]
+        labels:
+          service: musicdesk
+          instance_role: api

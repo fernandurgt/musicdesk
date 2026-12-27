@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: musicdesk
+      POSTGRES_DB: musicdesk
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}"
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U musicdesk"]
+      interval: 3s
+      retries: 20
+    read_only: true
+    tmpfs: [/tmp, /var/run/postgresql]
+    security_opt: [no-new-privileges:true]
+  app:
+    build: .
+    environment:
+      DATABASE_URL: "postgresql+psycopg://musicdesk:${DB_PASSWORD}@db/musicdesk"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      # Readiness (DB reachable), not just liveness: this is the signal a
+      # load balancer / orchestrator should gate traffic on.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+  worker:
+    # Transactional-outbox worker. Opt-in: docker compose --profile worker up
+    # Default sink is a local file in tmpfs (labelled; no email is sent).
+    profiles: ["worker"]
+    build: .
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: "postgresql+psycopg://musicdesk:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/musicdesk"
+      OUTBOX_SINK_FILE: "/tmp/outbox-sink.log"
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+volumes: {pgdata: {}}

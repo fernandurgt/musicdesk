@@ -1,0 +1,14 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+# Local runtime data only. Anchored to the root on purpose: an unanchored
+# data/ pattern would also ignore source packages named "data".
+/data/
+outbox-sink.log

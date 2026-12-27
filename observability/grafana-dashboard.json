@@ -1,0 +1,81 @@
+{
+    "description": "Importable sample dashboard. Not yet run against a real Grafana in this repo's environment; panels query the /metrics series from app/observability.py.",
+    "panels": [
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 0
+            },
+            "targets": [
+                {
+                    "expr": "sum by (route) (rate(musicdesk_http_requests_total[5m]))",
+                    "legendFormat": "{{route}}"
+                }
+            ],
+            "title": "Request rate by route (req/s)",
+            "type": "timeseries"
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 0
+            },
+            "targets": [
+                {
+                    "expr": "sum by (route) (rate(musicdesk_http_requests_total{status=~\"5..\"}[5m]))",
+                    "legendFormat": "{{route}}"
+                }
+            ],
+            "title": "5xx rate by route (req/s)",
+            "type": "timeseries"
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 8
+            },
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.95, sum by (le, route) (rate(musicdesk_http_request_duration_seconds_bucket[5m])))",
+                    "legendFormat": "{{route}}"
+                }
+            ],
+            "title": "p95 latency by route (s)",
+            "type": "timeseries"
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 8
+            },
+            "targets": [
+                {
+                    "expr": "musicdesk_outbox_pending_events",
+                    "legendFormat": "pending"
+                },
+                {
+                    "expr": "musicdesk_outbox_dead_events",
+                    "legendFormat": "dead"
+                }
+            ],
+            "title": "Outbox pending / dead events",
+            "type": "timeseries"
+        }
+    ],
+    "refresh": "30s",
+    "schemaVersion": 39,
+    "time": {
+        "from": "now-6h",
+        "to": "now"
+    },
+    "title": "MusicDesk API",
+    "version": 1
+}
