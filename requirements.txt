@@ -1,6 +1,6 @@
 # Runtime only. Test/lint tooling lives in requirements-dev.txt so the
 # production image stays small and its attack surface stays narrow.
-fastapi>=0.115
+fastapi>=0.168.4
 uvicorn[standard]>=0.30
 sqlalchemy>=2.0
 argon2-cffi>=23.1
