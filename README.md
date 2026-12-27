@@ -7,9 +7,13 @@ overlap protection, attendance, makeup credits and monthly charges.
 ![Tests](https://img.shields.io/badge/tests-24%20passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+![MusicDesk dashboard with simulated demo data](docs/screenshots/dashboard.png)
+
+![MusicDesk monthly charges with simulated demo data](docs/screenshots/charges.png)
+
 > **Honesty note.** MusicDesk is an MVP for one teacher (one user = one
 > organisation). It has no customers and no production deployment. The demo
-> seed creates simulated, invented data, labelled `(demo)`. Performance
+> seed creates simulated, invented data, labelled `Demo data` in the UI. Performance
 > numbers below are measured locally with the included benchmark — a
 > regression yardstick, not a production capacity claim. Before real student
 > data (which may include minors) it needs HTTPS, backups, an audit log, a
